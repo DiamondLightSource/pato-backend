@@ -73,7 +73,7 @@ def _validate_session_active(collectionId: int):
     end_date = db.session.scalar(
         select(BLSession.endDate)
         .select_from(DataCollection)
-        .filter_by(dataCollectionId=collectionId)
+        .filter(DataCollection.dataCollectionId==collectionId)
         .join(DataCollectionGroup)
         .join(BLSession)
     )
@@ -193,7 +193,7 @@ def initiate_reprocessing_tomogram(params: TomogramReprocessingParameters, colle
 
     stack_files = db.session.scalars(
         select(Tomogram.stackFile)
-        .filter_by(dataCollectionId=collectionId)
+        .filter(Tomogram.dataCollectionId==collectionId)
         .order_by(Tomogram.tomogramId)
         .limit(3)
     ).all()
