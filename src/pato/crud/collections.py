@@ -153,7 +153,7 @@ def initiate_reprocessing_tomogram(params: TomogramReprocessingParameters, colle
     motion_correction_records = db.session.execute(
         select(MotionCorrection.movieId, MotionCorrection.micrographFullPath)
         .select_from(Tomogram)
-        .filter_by(dataCollectionId=collectionId)
+        .filter(MotionCorrection.dataCollectionId == collectionId)
         .join(TiltImageAlignment)
         .join(MotionCorrection, MotionCorrection.movieId == TiltImageAlignment.movieId)
     ).all()
