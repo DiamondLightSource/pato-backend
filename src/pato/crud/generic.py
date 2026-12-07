@@ -53,7 +53,7 @@ def get_ice_histogram(
         # mapped to a collection
         query = (
             query.select_from(DataCollection)
-            .filter_by(dataCollectionId=parent_id)
+            .filter(DataCollection.dataCollectionId==parent_id)
             .join(ProcessingJob)
             .join(AutoProcProgram)
             .join(RelativeIceThickness)
@@ -75,7 +75,7 @@ def get_motion(
     else:
         query = (
             query.select_from(DataCollection)
-            .filter_by(dataCollectionId=parent_id)
+            .filter(DataCollection.dataCollectionId==parent_id)
             .join(Movie)
             .join(MotionCorrection)
         )
